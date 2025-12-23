@@ -1,0 +1,14 @@
+# Twilio Configuration
+TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TWILIO_AUTH_TOKEN=your_auth_token_here
+TWILIO_PHONE_NUMBER=+33123456789
+
+# OpenAI Configuration
+OPENAI_API_KEY=sk-proj-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# Server Configuration
+PORT=3000
+NODE_ENV=development
+
+# Demo Configuration
+NGROK_URL=https://xxxx.ngrok.io
