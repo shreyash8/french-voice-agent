@@ -1,0 +1,30 @@
+{
+  "name": "french-voice-agent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node tests/test-harness.js",
+    "demo": "node src/demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mulaw-js": "^1.0.1",
+    "openai": "^6.15.0",
+    "pcm-convert": "^1.6.5",
+    "pcm-util": "^3.0.0",
+    "twilio": "^5.11.1",
+    "ws": "^8.18.3",
+    "yaml": "^2.8.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

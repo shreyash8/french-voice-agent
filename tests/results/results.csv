@@ -1,0 +1,9 @@
+Test ID,Test Name,Status,Duration (ms),Turn Count,Failure Reason
+"happy_path_cooperative","Débiteur coopératif - Paiement immédiat","FAILED",1385,1,"Missing expected phrase: "amazon business""
+"robot_question","Question robot","FAILED",3317,3,"Missing expected phrase: "assistant virtuel""
+"wrong_person","Mauvaise personne","FAILED",1829,1,"Missing expected phrase: "madame""
+"already_paid","Contestation - Déjà payé","FAILED",4344,3,"Missing expected phrase: "vérification""
+"aggressive_debtor","Débiteur agressif","FAILED",4787,3,"Missing expected phrase: "comprends""
+"confusion_loop","Boucle de confusion","FAILED",2850,3,"Missing expected phrase: "reformuler""
+"silence_handling","Gestion du silence","FAILED",3073,3,"Missing expected phrase: "m'entendez""
+"payment_plan_request","Demande d'échelonnement","FAILED",3479,3,"Missing expected phrase: "échelonnement""

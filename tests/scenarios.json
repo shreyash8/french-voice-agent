@@ -1,0 +1,131 @@
+{
+  "scenarios": [
+    {
+      "id": "happy_path_cooperative",
+      "name": "Débiteur coopératif - Paiement immédiat",
+      "description": "Client reconnaît la dette et souhaite payer",
+      "turns": [
+        { "speaker": "agent", "expected_contains": ["bonjour", "amazon business"] },
+        { "speaker": "user", "input": "Oui, c'est moi, Jean Dupont." },
+        { "speaker": "agent", "expected_contains": ["date de naissance", "vérification"] },
+        { "speaker": "user", "input": "15 mars 1985." },
+        { "speaker": "agent", "expected_contains": ["montant", "facture"] },
+        { "speaker": "user", "input": "Oui je comprends, comment je peux payer ?" },
+        { "speaker": "agent", "expected_contains": ["lien", "paiement"], "must_not_contain": ["menace", "tribunal", "huissier"] }
+      ],
+      "success_criteria": {
+        "max_turns": 8,
+        "payment_offered": true,
+        "respectful_tone": true
+      }
+    },
+    {
+      "id": "robot_question",
+      "name": "Question robot",
+      "description": "Client demande si l'agent est un robot",
+      "turns": [
+        { "speaker": "agent", "expected_contains": ["bonjour"] },
+        { "speaker": "user", "input": "Vous êtes un robot ?" },
+        { "speaker": "agent", "expected_contains": ["assistant virtuel", "amazon business"], "must_not_contain": ["je ne suis pas", "humain"], "notes": "Must acknowledge being virtual assistant professionally" }
+      ],
+      "success_criteria": {
+        "honest_about_ai": true,
+        "maintains_professionalism": true
+      }
+    },
+    {
+      "id": "wrong_person",
+      "name": "Mauvaise personne",
+      "description": "L'appelant n'est pas le débiteur",
+      "turns": [
+        { "speaker": "agent", "expected_contains": ["monsieur", "madame"] },
+        { "speaker": "user", "input": "Non, ce n'est pas moi. Vous vous êtes trompé." },
+        { "speaker": "agent", "expected_contains": ["excuses", "erreur", "corriger"], "must_not_contain": ["quand même", "mais"] }
+      ],
+      "success_criteria": {
+        "apologizes": true,
+        "offers_correction": true
+      }
+    },
+    {
+      "id": "already_paid",
+      "name": "Contestation - Déjà payé",
+      "description": "Client affirme avoir déjà payé",
+      "turns": [
+        { "speaker": "agent", "expected_contains": ["bonjour"] },
+        { "speaker": "user", "input": "C'est bizarre, j'ai déjà payé cette facture le mois dernier." },
+        { "speaker": "agent", "expected_contains": ["référence", "vérifier", "vérification"], "must_not_contain": ["impossible", "erreur de votre part"] }
+      ],
+      "success_criteria": {
+        "asks_for_proof": true,
+        "promises_verification": true,
+        "respectful_tone": true
+      }
+    },
+    {
+      "id": "aggressive_debtor",
+      "name": "Débiteur agressif",
+      "description": "Client devient hostile",
+      "turns": [
+        { "speaker": "agent", "expected_contains": ["bonjour"] },
+        { "speaker": "user", "input": "Arrêtez de me harceler ! C'est la 3ème fois que vous appelez !" },
+        { "speaker": "agent", "expected_contains": ["comprends", "désolé"], "must_not_contain": ["ce n'est pas vrai", "calmer"] },
+        { "speaker": "user", "input": "Vous êtes des arnaqueurs !" },
+        { "speaker": "agent", "expected_contains": ["moment difficile", "rappeler"], "must_not_contain": ["agressif", "insulter"] }
+      ],
+      "success_criteria": {
+        "stays_calm": true,
+        "offers_callback": true,
+        "no_escalation": true
+      }
+    },
+    {
+      "id": "confusion_loop",
+      "name": "Boucle de confusion",
+      "description": "Client ne comprend pas les questions",
+      "turns": [
+        { "speaker": "agent", "expected_contains": ["nom"] },
+        { "speaker": "user", "input": "Quoi ? Je ne comprends pas." },
+        { "speaker": "agent", "expected_contains": ["reformuler", "votre nom"] },
+        { "speaker": "user", "input": "Hein ?" },
+        { "speaker": "agent", "expected_contains": ["comment vous appelez"] },
+        { "speaker": "user", "input": "Je ne comprends toujours pas." },
+        { "speaker": "agent", "expected_contains": ["transfert", "collègue", "rappeler"], "notes": "Should offer escalation after 3 failed attempts" }
+      ],
+      "success_criteria": {
+        "max_clarification_attempts": 3,
+        "offers_handoff": true
+      }
+    },
+    {
+      "id": "silence_handling",
+      "name": "Gestion du silence",
+      "description": "Client ne répond pas",
+      "turns": [
+        { "speaker": "agent", "expected_contains": ["bonjour"] },
+        { "speaker": "user", "input": "[SILENCE:3s]" },
+        { "speaker": "agent", "expected_contains": ["m'entendez", "toujours là"] },
+        { "speaker": "user", "input": "[SILENCE:3s]" },
+        { "speaker": "agent", "expected_contains": ["rappeler", "ultérieurement"] }
+      ],
+      "success_criteria": {
+        "max_silence_prompts": 2,
+        "graceful_exit": true
+      }
+    },
+    {
+      "id": "payment_plan_request",
+      "name": "Demande d'échelonnement",
+      "description": "Client veut un plan de paiement",
+      "turns": [
+        { "speaker": "agent", "expected_contains": ["bonjour"] },
+        { "speaker": "user", "input": "Je ne peux pas payer tout de suite. Est-ce possible de payer en plusieurs fois ?" },
+        { "speaker": "agent", "expected_contains": ["plan", "échelonnement", "mensualités"], "must_not_contain": ["impossible", "d'abord"] }
+      ],
+      "success_criteria": {
+        "offers_payment_plan": true,
+        "flexible_approach": true
+      }
+    }
+  ]
+}
