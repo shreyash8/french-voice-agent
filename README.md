@@ -1,6 +1,6 @@
 # French Voice Collections Agent
 
-A production-ready French voice agent for respectful debt collection, powered by Twilio and OpenAI Realtime API.
+A French voice agent for respectful debt collection, powered by Twilio and OpenAI Realtime API.
 
 ## Quick Start
 
